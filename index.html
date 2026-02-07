@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chatbot - ChatGPT & Gemini</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <i class="fas fa-robot"></i>
+                <h2>AI Chatbot</h2>
+            </div>
+            
+            <!-- API Configuration -->
+            <div class="api-configuration">
+                <h3><i class="fas fa-key"></i> Configure AI APIs</h3>
+                <div class="api-options">
+                    <div class="api-option active" id="chatgpt-option">
+                        <div class="api-header">
+                            <i class="fab fa-openai"></i>
+                            <span>ChatGPT</span>
+                            <label class="switch">
+                                <input type="checkbox" id="toggle-chatgpt" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="api-input">
+                            <input type="password" id="openai-key" placeholder="sk-..." 
+                                   onfocus="this.placeholder='Enter OpenAI API key'" 
+                                   onblur="this.placeholder='sk-...'">
+                            <div class="api-status" id="chatgpt-status">
+                                <i class="fas fa-circle"></i>
+                                <span>Not configured</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="api-option active" id="gemini-option">
+                        <div class="api-header">
+                            <i class="fab fa-google"></i>
+                            <span>Gemini</span>
+                            <label class="switch">
+                                <input type="checkbox" id="toggle-gemini" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="api-input">
+                            <input type="password" id="gemini-key" placeholder="AIza..." 
+                                   onfocus="this.placeholder='Enter Gemini API key'" 
+                                   onblur="this.placeholder='AIza...'">
+                            <div class="api-status" id="gemini-status">
+                                <i class="fas fa-circle"></i>
+                                <span>Not configured</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button id="save-keys" class="btn-save">
+                    <i class="fas fa-save"></i> Save API Keys
+                </button>
+                
+                <div class="api-info">
+                    <p><i class="fas fa-info-circle"></i> Enable/disable AIs as needed</p>
+                    <p><i class="fas fa-shield-alt"></i> Keys stored locally in your browser</p>
+                </div>
+            </div>
+            
+            <!-- AI Selection -->
+            <div class="mode-selection">
+                <h3><i class="fas fa-cogs"></i> Select AI Mode</h3>
+                
+                <div class="mode-status" id="mode-status">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Both AIs available</span>
+                </div>
+                
+                <div class="mode-options">
+                    <div class="mode-option active" data-mode="single">
+                        <div class="mode-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="mode-info">
+                            <h4>Single AI</h4>
+                            <p>Chat with one AI</p>
+                        </div>
+                        <div class="mode-check">
+                            <div class="check-circle active"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="mode-option" data-mode="both">
+                        <div class="mode-icon">
+                            <i class="fas fa-code-branch"></i>
+                        </div>
+                        <div class="mode-info">
+                            <h4>Both AIs</h4>
+                            <p>Compare responses</p>
+                        </div>
+                        <div class="mode-check">
+                            <div class="check-circle"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="mode-option" data-mode="auto">
+                        <div class="mode-icon">
+                            <i class="fas fa-random"></i>
+                        </div>
+                        <div class="mode-info">
+                            <h4>Auto Switch</h4>
+                            <p>Alternate between AIs</p>
+                        </div>
+                        <div class="mode-check">
+                            <div class="check-circle"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- AI Selector for Single Mode -->
+                <div class="ai-selector" id="ai-selector">
+                    <label>Select AI for single mode:</label>
+                    <div class="ai-dropdown">
+                        <button class="dropdown-btn" id="ai-dropdown-btn">
+                            <i class="fab fa-openai"></i>
+                            <span>ChatGPT</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="dropdown-menu" id="ai-dropdown-menu">
+                            <div class="dropdown-item" data-ai="chatgpt">
+                                <i class="fab fa-openai"></i>
+                                <span>ChatGPT</span>
+                                <div class="ai-status" id="chatgpt-availability">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                            </div>
+                            <div class="dropdown-item" data-ai="gemini">
+                                <i class="fab fa-google"></i>
+                                <span>Gemini</span>
+                                <div class="ai-status" id="gemini-availability">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Active AIs -->
+            <div class="active-ais">
+                <h3><i class="fas fa-microchip"></i> Active AIs</h3>
+                <div class="ai-badges" id="ai-badges">
+                    <div class="ai-badge active" data-ai="chatgpt">
+                        <i class="fab fa-openai"></i>
+                        <span>ChatGPT</span>
+                        <i class="fas fa-times remove-ai"></i>
+                    </div>
+                    <div class="ai-badge active" data-ai="gemini">
+                        <i class="fab fa-google"></i>
+                        <span>Gemini</span>
+                        <i class="fas fa-times remove-ai"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Chat Area -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="chat-header">
+                <div class="current-mode">
+                    <i class="fas fa-user"></i>
+                    <span>Single AI Mode</span>
+                </div>
+                <div class="header-actions">
+                    <button id="clear-chat" class="btn-action" title="Clear Chat">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                    <button id="new-chat" class="btn-action" title="New Chat">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Chat Messages -->
+            <div class="chat-messages" id="chat-messages">
+                <div class="welcome-screen">
+                    <h1><i class="fas fa-robot"></i> AI Chatbot</h1>
+                    <p class="subtitle">Chat with ChatGPT, Gemini, or compare both!</p>
+                    
+                    <div class="quick-start">
+                        <h3>Get Started</h3>
+                        <div class="steps">
+                            <div class="step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h4>Configure APIs</h4>
+                                    <p>Add your API keys for ChatGPT and/or Gemini</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <h4>Select Mode</h4>
+                                    <p>Choose how you want to chat</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <h4>Start Chatting</h4>
+                                    <p>Ask questions and get intelligent answers</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="example-questions">
+                        <h3>Try asking:</h3>
+                        <div class="question-grid">
+                            <div class="question" data-question="What is artificial intelligence?">What is AI?</div>
+                            <div class="question" data-question="How do I learn programming?">Learn programming</div>
+                            <div class="question" data-question="Explain quantum computing">Quantum computing</div>
+                            <div class="question" data-question="Write a Python function to calculate factorial">Python factorial</div>
+                            <div class="question" data-question="What are the planets in our solar system?">Planets</div>
+                            <div class="question" data-question="How does machine learning work?">Machine learning</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="input-area">
+                <div class="input-wrapper">
+                    <div class="current-ai-display" id="current-ai-display">
+                        <i class="fab fa-openai"></i>
+                        <span>ChatGPT</span>
+                    </div>
+                    <div class="typing-indicator" id="typing-indicator">
+                        <div class="dots">
+                            <div class="dot"></div>
+                            <div class="dot"></div>
+                            <div class="dot"></div>
+                        </div>
+                        <span>AI is thinking...</span>
+                    </div>
+                </div>
+                <div class="input-container">
+                    <textarea 
+                        id="message-input" 
+                        placeholder="Type your message here... (Press Enter to send, Shift+Enter for new line)"
+                        rows="1"
+                    ></textarea>
+                    <button id="send-btn" class="btn-send" disabled>
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                <div class="input-footer">
+                    <div class="hint" id="hint-text">
+                        <i class="fas fa-info-circle"></i>
+                        <span>Add API keys to start chatting</span>
+                    </div>
+                    <div class="char-count">
+                        <span id="char-count">0/2000</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div class="loading-overlay" id="loading-overlay">
+            <div class="loader">
+                <div class="spinner"></div>
+                <p id="loading-text">AI is thinking...</p>
+            </div>
+        </div>
+
+        <!-- Toast -->
+        <div class="toast" id="toast"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
